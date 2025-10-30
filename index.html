@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting...</title>
+    <script>
+      fetch("https://ipapi.co/json/")
+        .then(res => res.json())
+        .then(data => {
+          const allowed = ["US", "AU", "CA", "GB", "DE", "CH", "AT"]; // USA, Australia, Canada, UK, Germany, Switzerland, Austria
+          if (allowed.includes(data.country_code)) {
+            window.location.href = "https://swigglebuilds.com/pcs/ton.html#9";
+          } else {
+            document.body.innerHTML = "<h2>Sorry, this page isn’t available in your region.</h2>";
+          }
+        })
+        .catch(() => {
+          document.body.innerHTML = "<h2>Error checking location.</h2>";
+        });
+    </script>
+  </head>
+  <body>
+    <p>Checking your region...</p>
+  </body>
+</html>
